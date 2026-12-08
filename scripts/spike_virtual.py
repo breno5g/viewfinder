@@ -32,7 +32,7 @@ DEVICE_TOUCHSCREEN = 4
 SOURCE_VIRTUAL = 4
 CURSOR_EMBEDDED = 2
 PERSIST_UNTIL_REVOKED = 2
-TOKEN_FILE = Path.home() / ".config/tabscreen/restore_token"
+TOKEN_FILE = Path.home() / ".config/viewfinder/restore_token"
 HERE = Path(__file__).resolve().parent
 
 
@@ -48,7 +48,7 @@ class Portal:
 
     def request(self, iface, method, args, options, signature):
         """Call a portal method that answers through a Request object and wait for its Response."""
-        token = f"tabscreen{random.randrange(1 << 30)}"
+        token = f"viewfinder{random.randrange(1 << 30)}"
         path = f"{PORTAL_PATH}/request/{self.sender}/{token}"
         result = {}
 
@@ -75,7 +75,7 @@ class Portal:
 
     def start(self, restore_token):
         res = self.request(RD, "CreateSession", (), {
-            "session_handle_token": GLib.Variant("s", f"tabscreen{random.randrange(1 << 30)}"),
+            "session_handle_token": GLib.Variant("s", f"viewfinder{random.randrange(1 << 30)}"),
         }, "(a{sv})")
         self.session = res["session_handle"]
 

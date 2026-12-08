@@ -1,4 +1,4 @@
-# TabScreen — Plan
+# Viewfinder — Plan
 
 Use an Android tablet as a **real secondary monitor with touch input** for a
 Linux (GNOME / Wayland) desktop. The tablet *extends* the desktop — it is not a
@@ -149,7 +149,7 @@ Later:
       self-signed certificate (rcgen; names: localhost, 127.0.0.1, LAN IP;
       regenerated when the IP changes) and a 128-bit token required from
       non-loopback clients (`?t=` on the WebSocket; the page URL carries it as
-      `#t=…`). Both stored in `~/.config/tabscreen/` (0600). URL + QR printed at
+      `#t=…`). Both stored in `~/.config/viewfinder/` (0600). URL + QR printed at
       startup. Verified: 401 without/with a wrong token, 101 with it; headless
       Chrome decodes over HTTPS with the untrusted certificate.
 - [x] On the tablet over Wi‑Fi: works and looks good (2026-10-30). ufw on the
@@ -237,21 +237,21 @@ Workaround until then: `--bitrate 6000` lowers the peak data rate (softer image 
 
 ### Release binary ✅ (2026-10-30; can be revisited in any phase)
 
-A prebuilt `tabscreen-host` that runs without a Rust toolchain. The web client
+A prebuilt `viewfinder-host` that runs without a Rust toolchain. The web client
 is already embedded, so it is a single file plus system libraries.
 - [x] `cargo build --release` with `strip = true`, `lto = "thin"` in `[profile.release]`.
 - [x] Runtime deps (`ldd` + elements used): `libpipewire-0.3-0t64`, GLib,
       GStreamer core and `gstreamer1.0-plugins-base` (appsrc/appsink, videoconvert),
       `-bad` (`h264parse`, `nvh264enc`), `-ugly` (`x264enc`).
 - [x] `.github/workflows/release.yml`: on `v*` tags, build on Ubuntu 24.04, check
-      tag = Cargo version, smoke-test, attach `tabscreen-host-<version>-linux-x86_64.tar.gz`
+      tag = Cargo version, smoke-test, attach `viewfinder-host-<version>-linux-x86_64.tar.gz`
       (binary, README, LICENSE, docs) and its SHA-256 to a GitHub Release. Manual runs
       only upload an artifact.
 - [ ] Optional `.deb` (`cargo deb`) declaring the runtime packages above.
 - [ ] Once M3 exists: signed release APK attached to the same release.
 
 ### M4 — Polish
-- [ ] mDNS (`_tabscreen._tcp`) discovery so the app finds the host automatically.
+- [ ] mDNS (`_viewfinder._tcp`) discovery so the app finds the host automatically.
 - [ ] `systemd --user` service; optional GNOME Shell indicator or tray icon.
 - [x] Auto `adb reverse` when a USB device is plugged in (done in M2: `usb.rs`).
 - [ ] Packaging beyond the release binary: distro packages, Flatpak?

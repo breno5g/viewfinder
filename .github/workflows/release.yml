@@ -43,7 +43,7 @@ jobs:
         run: cargo build --release --locked
 
       - name: Smoke test
-        run: host/target/release/tabscreen-host --help
+        run: host/target/release/viewfinder-host --help
 
       - name: Package
         id: package
@@ -53,9 +53,9 @@ jobs:
           else
             version=$(grep -m1 '^version' host/Cargo.toml | cut -d'"' -f2)-$(git rev-parse --short HEAD)
           fi
-          name=tabscreen-host-$version-linux-x86_64
+          name=viewfinder-host-$version-linux-x86_64
           mkdir "$name"
-          cp -r host/target/release/tabscreen-host README.md LICENSE docs "$name/"
+          cp -r host/target/release/viewfinder-host README.md LICENSE docs "$name/"
           tar czf "$name.tar.gz" "$name"
           sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
           echo "name=$name" >> "$GITHUB_OUTPUT"
@@ -76,12 +76,12 @@ jobs:
 
           ```sh
           sudo apt install libpipewire-0.3-0t64 gstreamer1.0-plugins-base gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly adb
-          tar xzf tabscreen-host-*-linux-x86_64.tar.gz
-          ./tabscreen-host-*-linux-x86_64/tabscreen-host --usb
+          tar xzf viewfinder-host-*-linux-x86_64.tar.gz
+          ./viewfinder-host-*-linux-x86_64/viewfinder-host --usb
           ```
 
           Requires GNOME on Wayland. Then open `http://localhost:8765` in Chrome on the
           USB-connected tablet. See the README for details.
           NOTES
           gh release create "$GITHUB_REF_NAME" "$NAME.tar.gz" "$NAME.tar.gz.sha256" \
-            --title "TabScreen $GITHUB_REF_NAME" --notes-file notes.md --generate-notes
+            --title "Viewfinder $GITHUB_REF_NAME" --notes-file notes.md --generate-notes

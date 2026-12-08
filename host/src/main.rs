@@ -4,11 +4,11 @@ use std::sync::Arc;
 use anyhow::{Result, bail};
 use clap::Parser;
 use gstreamer as gst;
-use tabscreen_host::encoder::{Capture, Codec};
-use tabscreen_host::mutter::Source;
-use tabscreen_host::server::{self, Stream};
-use tabscreen_host::session::{Manager, Settings};
-use tabscreen_host::{display, usb, wifi};
+use viewfinder_host::encoder::{Capture, Codec};
+use viewfinder_host::mutter::Source;
+use viewfinder_host::server::{self, Stream};
+use viewfinder_host::session::{Manager, Settings};
+use viewfinder_host::{display, usb, wifi};
 
 /// Use a tablet as a touch-enabled second monitor for GNOME, or share a screen
 /// with several viewers.
@@ -23,7 +23,7 @@ Streams:
     --stream NAME=mirror:CONNECTOR[,view-only]
 
   Example: tablet as a second monitor, projector shown to the audience:
-    tabscreen-host --usb --wifi --stream tab=virtual --stream audience=mirror:HDMI-1,view-only")]
+    viewfinder-host --usb --wifi --stream tab=virtual --stream audience=mirror:HDMI-1,view-only")]
 struct Args {
     /// A stream: NAME=virtual or NAME=mirror:CONNECTOR, plus options (repeatable).
     #[arg(long = "stream", value_name = "SPEC", value_parser = parse_stream)]
@@ -195,7 +195,7 @@ async fn main() -> Result<()> {
         r = tokio::signal::ctrl_c() => r.map_err(Into::into),
     };
 
-    eprintln!("tabscreen: stopping");
+    eprintln!("viewfinder: stopping");
     tokio::task::spawn_blocking(move || streams.iter().for_each(|s| s.manager.shutdown())).await?;
     result
 }
@@ -221,7 +221,7 @@ fn path(streams: &[Stream], i: usize) -> String {
 fn print_streams(streams: &[Stream], args: &Args) {
     let Args { port, encoder, capture, bitrate, max_fps, .. } = args;
     eprintln!(
-        "tabscreen: encoder {:?}, capture {capture:?}, {bitrate} kbit/s, up to {max_fps} fps; Ctrl+C to stop",
+        "viewfinder: encoder {:?}, capture {capture:?}, {bitrate} kbit/s, up to {max_fps} fps; Ctrl+C to stop",
         encoder.resolve()
     );
     for (i, stream) in streams.iter().enumerate() {

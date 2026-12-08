@@ -18,7 +18,7 @@ work.
 **The page says "cannot connect: use the exact URL (with #t=…)"**
 The Wi‑Fi token is missing or wrong (the host logs `rejected …: missing or wrong
 token`). Copy the full URL from the host's output, or scan the QR code. If you
-deleted `~/.config/tabscreen/token`, a new one was issued — the old bookmark no
+deleted `~/.config/viewfinder/token`, a new one was issued — the old bookmark no
 longer works.
 
 **USB: the page doesn't load on the tablet**
@@ -38,17 +38,17 @@ longer works.
 **Certificate warning every time / "Your connection is not private"**
 Expected once: the certificate is self-signed. Tap **Advanced → Proceed**. If it
 comes back, the certificate was regenerated (the computer's IP changed, or
-`~/.config/tabscreen/cert.pem` was deleted).
+`~/.config/viewfinder/cert.pem` was deleted).
 
 **"Address already in use"**
-Another `tabscreen-host` is running (`pgrep -a tabscreen-host`). Stop it or use
+Another `viewfinder-host` is running (`pgrep -a viewfinder-host`). Stop it or use
 `--port` / `--wifi-port`.
 
 ## Display
 
 **No new monitor appears**
 The monitor is created when a tablet connects, not at startup. Check the host
-log for `server: hello` and `session: virtual monitor … active`. TabScreen needs
+log for `server: hello` and `session: virtual monitor … active`. Viewfinder needs
 GNOME on Wayland; it doesn't work on X11 or other desktops.
 
 **Everything on the tablet is tiny**
@@ -79,7 +79,7 @@ from startup, so this only happens until the screen first changes after the host
 starts — change the slide or move a window on that screen.
 
 **Mirror: "no active monitor" warning, or the stream doesn't start**
-Check the connector name with `tabscreen-host --list-monitors`; the monitor must
+Check the connector name with `viewfinder-host --list-monitors`; the monitor must
 be connected and enabled. If the projector is plugged in later, the stream starts
 when the next viewer connects.
 

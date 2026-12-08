@@ -1,4 +1,4 @@
-// TabScreen web client: decodes the H.264 stream with WebCodecs, draws the
+// Viewfinder web client: decodes the H.264 stream with WebCodecs, draws the
 // cursor on an overlay, and sends touch, pen and mouse input back. Protocol: see
 // ARCHITECTURE.md.
 'use strict';
@@ -308,7 +308,7 @@ function connect() {
     failures++;
     // Never connected: most likely a missing/wrong token (the host rejects the WebSocket).
     if (!connectedOnce && failures >= 3) {
-      setStatus('cannot connect: use the exact URL (with #t=…) printed by tabscreen-host');
+      setStatus('cannot connect: use the exact URL (with #t=…) printed by viewfinder-host');
     } else {
       setStatus('disconnected, retrying…');
     }
@@ -337,7 +337,7 @@ startEl.addEventListener('click', async () => {
 });
 
 if (!('VideoDecoder' in window)) {
-  setStatus('WebCodecs unavailable: open http://localhost:8765 (USB) or the https:// URL from tabscreen-host');
+  setStatus('WebCodecs unavailable: open http://localhost:8765 (USB) or the https:// URL from viewfinder-host');
 } else {
   connect();
 }

@@ -11,7 +11,7 @@ sudo apt install libpipewire-0.3-dev libspa-0.2-dev libgstreamer1.0-dev \
 
 ```sh
 cd host
-cargo build --release       # target/release/tabscreen-host
+cargo build --release       # target/release/viewfinder-host
 ```
 
 The web client (`web/`) is embedded at compile time with `include_str!`, so
@@ -25,7 +25,7 @@ rebuild the host after changing it.
 ## Repository layout
 
 ```
-host/                 Rust crate tabscreen-host
+host/                 Rust crate viewfinder-host
   src/                  see ARCHITECTURE.md for what each module does
   examples/
     ws_check.rs         end-to-end test client
@@ -49,7 +49,7 @@ There's no unit test suite yet; the end-to-end check exercises the real stack
 
 ```sh
 cd host
-./target/release/tabscreen-host --port 8799 &
+./target/release/viewfinder-host --port 8799 &
 cargo run --release --example ws_check -- 8799 2000x1250
 ```
 
@@ -72,7 +72,7 @@ test doesn't attach to your real monitor.
 Several viewers and `--no-touch`:
 
 ```sh
-./target/release/tabscreen-host --port 8799 --no-touch &
+./target/release/viewfinder-host --port 8799 --no-touch &
 cargo run --release --example multi_check -- 8799 no-touch   # or: touch (host without --no-touch)
 ```
 
@@ -83,7 +83,7 @@ video, and touches from the second are dropped (or delivered).
 Several streams and mirrors:
 
 ```sh
-./target/release/tabscreen-host --port 8799 --stream tab=virtual --stream audience=mirror:HDMI-1,view-only &
+./target/release/viewfinder-host --port 8799 --stream tab=virtual --stream audience=mirror:HDMI-1,view-only &
 cargo run --release --example probe -- ws://localhost:8799/s/audience/ws 1080x2340 3
 cargo run --release --example ws_check -- 8799 2000x1250        # the first stream, at /ws
 ```
@@ -129,8 +129,8 @@ window may itself only reach ~20 fps at high resolutions, so use a GPU-drawn one
 
 `.github/workflows/release.yml` builds on Ubuntu 24.04 (so the binary runs there
 and on newer systems), checks the tag matches the crate version, runs
-`tabscreen-host --help`, and publishes a GitHub Release with
-`tabscreen-host-<version>-linux-x86_64.tar.gz` (binary, README, LICENSE, docs)
+`viewfinder-host --help`, and publishes a GitHub Release with
+`viewfinder-host-<version>-linux-x86_64.tar.gz` (binary, README, LICENSE, docs)
 and its SHA-256. Running the workflow manually (Actions → Release → Run
 workflow) only uploads the tarball as an artifact.
 

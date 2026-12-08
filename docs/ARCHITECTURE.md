@@ -1,6 +1,6 @@
 # Architecture
 
-TabScreen has two parts: **`tabscreen-host`**, a Rust program on the Linux
+Viewfinder has two parts: **`viewfinder-host`**, a Rust program on the Linux
 desktop, and a **web client** that runs in Chrome on the tablet or any other
 device (embedded in the host binary). They talk over one WebSocket per client.
 
@@ -10,8 +10,8 @@ page, WebSocket and Wi‑Fi token, and its own session (Mutter stream, capture,
 encoder).
 
 ```
- Linux host (tabscreen-host)                                          Tablet (Chrome)
- ───────────────────────────                                          ───────────────
+ Linux host (viewfinder-host)                                         Tablet (Chrome)
+ ────────────────────────────                                         ───────────────
  Mutter RemoteDesktop session ──┐
    └─ ScreenCast RecordVirtual   │ virtual monitor (Meta-N)
       (cursor-mode = metadata)   ▼
@@ -76,7 +76,7 @@ position and image matter.
 | `/client.js` | the client, shared by all pages |
 
 The page derives its WebSocket from its own path, so the same client works for
-every stream. Tokens are per stream (`~/.config/tabscreen/token-<name>`; `main`
+every stream. Tokens are per stream (`~/.config/viewfinder/token-<name>`; `main`
 uses `token`), so a link to one stream can't open another.
 
 ## Session lifecycle
@@ -181,7 +181,7 @@ contrast, is in device pixels, matching the video.
 - The token travels in the page URL's fragment (`#t=…`, never sent with the page
   request) and in the WebSocket query. Wrong or missing token → HTTP 401.
 - Certificate (names: `localhost`, `127.0.0.1`, LAN IP) and token are stored in
-  `~/.config/tabscreen/` with mode 0600; the certificate is regenerated when the
+  `~/.config/viewfinder/` with mode 0600; the certificate is regenerated when the
   LAN IP changes.
 - Every client with access can also touch, unless the host runs with
   `--no-touch`; then the URL only grants viewing.

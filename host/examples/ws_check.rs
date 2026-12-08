@@ -1,4 +1,4 @@
-//! End-to-end check of a running tabscreen-host, without a browser.
+//! End-to-end check of a running viewfinder-host, without a browser.
 //!
 //! Connects to ws://localhost:PORT/ws, checks the config, cursor and video
 //! messages, then sends touches onto `scripts/touch_target.py` (fullscreen on
@@ -74,7 +74,7 @@ async fn main() -> Result<()> {
     let (hello_w, hello_h) = size.split_once('x').context("size must be WIDTHxHEIGHT")?;
     let (mut ws, _) = tokio_tungstenite::connect_async(format!("ws://localhost:{port}/ws"))
         .await
-        .context("connecting; is tabscreen-host running?")?;
+        .context("connecting; is viewfinder-host running?")?;
     let mut seen = Seen::default();
     let hello = format!(r#"{{"w":{hello_w},"h":{hello_h},"codecs":["h264"],"version":1}}"#);
     ws.send(Message::Binary([&[0x01], hello.as_bytes()].concat().into())).await?;

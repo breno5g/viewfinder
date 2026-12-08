@@ -47,7 +47,7 @@ fn open_page(serial: &str, port: u16) -> Result<()> {
     let url = format!("http://localhost:{port}/");
     let out = Command::new("adb")
         .args(["-s", serial, "shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", &url])
-        .args(["-e", "com.android.browser.application_id", "tabscreen", "com.android.chrome"])
+        .args(["-e", "com.android.browser.application_id", "viewfinder", "com.android.chrome"])
         .output()?;
     // `am start` reports some failures, such as Chrome not being installed, only in its output.
     let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));

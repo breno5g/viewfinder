@@ -1,7 +1,7 @@
-# TabScreen
+# Viewfinder
 
 Use an Android tablet as a **touch-enabled second monitor** for a GNOME (Wayland)
-desktop. TabScreen creates a real virtual monitor — it *extends* your desktop —
+desktop. Viewfinder creates a real virtual monitor — it *extends* your desktop —
 streams it to the tablet as H.264 video, and sends the tablet's touches back. It
 can also **mirror** an existing screen, such as a projector, to any number of
 phones and laptops. Connect over a USB cable or Wi‑Fi; clients only need Chrome.
@@ -51,15 +51,15 @@ phones and laptops. Connect over a USB cable or Wi‑Fi; clients only need Chrom
 
 ## Install
 
-Download `tabscreen-host-*-linux-x86_64.tar.gz` from
-[Releases](https://github.com/arunperiyal/tabscreen/releases):
+Download `viewfinder-host-*-linux-x86_64.tar.gz` from
+[Releases](https://github.com/breno5g/viewfinder/releases):
 
 ```sh
 sudo apt install libpipewire-0.3-0t64 gstreamer1.0-plugins-base \
                  gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly adb
-tar xzf tabscreen-host-*-linux-x86_64.tar.gz
-cd tabscreen-host-*-linux-x86_64
-./tabscreen-host --usb
+tar xzf viewfinder-host-*-linux-x86_64.tar.gz
+cd viewfinder-host-*-linux-x86_64
+./viewfinder-host --usb
 ```
 
 Or build from source — see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
@@ -69,13 +69,13 @@ Or build from source — see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 ### Over USB
 
 1. Connect the tablet with a USB cable.
-2. Run `tabscreen-host --usb`.
+2. Run `viewfinder-host --usb`.
 3. Chrome opens the page on the tablet by itself (if it doesn't, open
    **`http://localhost:8765`**). Tap to start (fullscreen, screen stays on).
 
 ### Over Wi‑Fi
 
-1. Run `tabscreen-host --wifi`. It prints a URL like
+1. Run `viewfinder-host --wifi`. It prints a URL like
    `https://192.168.0.10:8766/#t=<token>` and a QR code.
 2. On the tablet (same network), open the URL or scan the QR code.
 3. Accept the certificate warning once (**Advanced → Proceed**) and tap to start.
@@ -91,7 +91,7 @@ cable; when everyone uses Wi‑Fi, `--wifi` alone is enough.
 ### Sharing with several viewers
 
 ```sh
-tabscreen-host --wifi --no-touch
+viewfinder-host --wifi --no-touch
 ```
 
 Share the printed URL; everyone who opens it sees the same monitor, scaled to
@@ -102,8 +102,8 @@ later viewers don't change it. With `--no-touch` the URL only lets people watch.
 To show an **existing** screen instead of a new virtual one, mirror it:
 
 ```sh
-tabscreen-host --list-monitors          # find the connector, e.g. HDMI-1
-tabscreen-host --wifi --mirror HDMI-1 --no-touch
+viewfinder-host --list-monitors          # find the connector, e.g. HDMI-1
+viewfinder-host --wifi --mirror HDMI-1 --no-touch
 ```
 
 ### Presenting: tablet + projector to the audience
@@ -111,7 +111,7 @@ tabscreen-host --wifi --mirror HDMI-1 --no-touch
 Several streams can run at once, each with its own page, link and token:
 
 ```sh
-tabscreen-host --wifi \
+viewfinder-host --wifi \
   --stream tab=virtual \
   --stream audience=mirror:HDMI-1,view-only
 ```

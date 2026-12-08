@@ -53,7 +53,7 @@ def on_event(controller, _event):
 
 
 def on_activate(app):
-    win = Gtk.ApplicationWindow(application=app, title="tabscreen touch target")
+    win = Gtk.ApplicationWindow(application=app, title="viewfinder touch target")
     area = Gtk.DrawingArea()
     win.set_child(area)
     controller = Gtk.EventControllerLegacy()
@@ -75,6 +75,6 @@ def on_activate(app):
     GLib.timeout_add(1500, ready)
 
 
-app = Gtk.Application(application_id="dev.tabscreen.TouchTarget")
+app = Gtk.Application(application_id="dev.viewfinder.TouchTarget")
 app.connect("activate", on_activate)
 app.run([])

@@ -1,10 +1,10 @@
 [package]
-name = "tabscreen-host"
+name = "viewfinder-host"
 version = "0.1.0"
 edition = "2024"
 description = "Use an Android tablet as a touch-enabled second monitor for GNOME on Wayland"
 license = "MIT"
-repository = "https://github.com/arunperiyal/tabscreen"
+repository = "https://github.com/breno5g/viewfinder"
 
 [dependencies]
 anyhow = "1.0.104"

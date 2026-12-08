@@ -18,7 +18,7 @@ use pw::spa;
 use pw::spa::pod::{ChoiceValue, Object, Pod, Property, Value};
 use pw::spa::sys as spa_sys;
 use pw::spa::utils::{Choice, ChoiceEnum, ChoiceFlags, Fraction, Rectangle};
-use tabscreen_host::mutter::{CursorMode, ScreenStream, Source};
+use viewfinder_host::mutter::{CursorMode, ScreenStream, Source};
 
 #[derive(Default)]
 struct Stats {
@@ -154,7 +154,7 @@ fn main() -> Result<()> {
     let core = context.connect_rc(None)?;
     let stream = pw::stream::StreamBox::new(
         &core,
-        "tabscreen-cursor-spike",
+        "viewfinder-cursor-spike",
         pw::properties::properties! {
             *pw::keys::MEDIA_TYPE => "Video",
             *pw::keys::MEDIA_CATEGORY => "Capture",

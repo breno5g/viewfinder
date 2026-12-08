@@ -2,7 +2,7 @@
 //! allows WebCodecs on secure pages) and a secret token, because anyone on the
 //! network can reach the port and would otherwise see the screen and inject touches.
 //!
-//! Both are kept in `~/.config/tabscreen/` so the tablet's bookmark and
+//! Both are kept in `~/.config/viewfinder/` so the tablet's bookmark and
 //! certificate exception survive restarts.
 
 use std::fs;
@@ -23,7 +23,16 @@ fn config_dir() -> Result<PathBuf> {
         Some(dir) if !dir.is_empty() => PathBuf::from(dir),
         _ => PathBuf::from(std::env::var_os("HOME").context("HOME is not set")?).join(".config"),
     };
-    let dir = base.join("tabscreen");
+    dir_in(&base)
+}
+
+fn dir_in(base: &Path) -> Result<PathBuf> {
+    let dir = base.join("viewfinder");
+    // Viewfinder was called TabScreen: keep its token and certificate, so bookmarked links keep working.
+    let old = base.join("tabscreen");
+    if !dir.exists() && old.is_dir() {
+        fs::rename(&old, &dir).with_context(|| format!("moving {} to {}", old.display(), dir.display()))?;
+    }
     fs::create_dir_all(&dir).with_context(|| format!("creating {}", dir.display()))?;
     fs::set_permissions(&dir, fs::Permissions::from_mode(0o700))?;
     Ok(dir)
@@ -96,4 +105,26 @@ pub fn qr(url: &str) -> Result<String> {
     use qrcode::render::unicode::Dense1x2;
     let code = qrcode::QrCode::new(url.as_bytes())?;
     Ok(code.render::<Dense1x2>().dark_color(Dense1x2::Light).light_color(Dense1x2::Dark).quiet_zone(true).build())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn moves_the_tabscreen_dir_once() {
+        let base = std::env::temp_dir().join(format!("viewfinder-test-{}", std::process::id()));
+        fs::create_dir_all(base.join("tabscreen")).unwrap();
+        fs::write(base.join("tabscreen/token"), "old").unwrap();
+
+        let dir = dir_in(&base).unwrap();
+        assert_eq!(fs::read_to_string(dir.join("token")).unwrap(), "old");
+        assert!(!base.join("tabscreen").exists());
+
+        // Once the new directory exists, a leftover old one is ignored.
+        fs::create_dir_all(base.join("tabscreen")).unwrap();
+        fs::write(base.join("tabscreen/token"), "older").unwrap();
+        assert_eq!(fs::read_to_string(dir_in(&base).unwrap().join("token")).unwrap(), "old");
+        fs::remove_dir_all(&base).unwrap();
+    }
 }
