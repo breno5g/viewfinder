@@ -1,3 +1,5 @@
+<img src="web/icon.svg" width="96" alt="">
+
 # Viewfinder
 
 Use an Android tablet as a **touch-enabled second monitor** for a GNOME (Wayland)

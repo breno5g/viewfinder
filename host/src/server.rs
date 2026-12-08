@@ -102,6 +102,13 @@ fn router(streams: Streams) -> Router {
             "/client.js",
             get(|| async { ([("content-type", "text/javascript")], include_str!("../../web/client.js")) }),
         )
+        // The icon a tablet uses for a home-screen shortcut (Graticule's halftone viewfinder).
+        .route("/manifest.webmanifest", get(|| async {
+            ([("content-type", "application/manifest+json")], include_str!("../../web/manifest.webmanifest"))
+        }))
+        .route("/icon.svg", get(|| async { ([("content-type", "image/svg+xml")], include_str!("../../web/icon.svg")) }))
+        .route("/icon-192.png", get(|| async { ([("content-type", "image/png")], include_bytes!("../../web/icon-192.png").as_slice()) }))
+        .route("/icon-512.png", get(|| async { ([("content-type", "image/png")], include_bytes!("../../web/icon-512.png").as_slice()) }))
         .route("/ws", get(default_ws))
         .route("/s/{name}", get(|Path(name): Path<String>| async move { Redirect::permanent(&format!("/s/{name}/")) }))
         .route("/s/{name}/", get(named_page))
